@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>ZooWork-Instinct-Reranker</title>
+    <meta name="description" content="ZooWork-Instinct-Reranker: open generalist rerankers that rank and decide, results page on LookBench">
+
+    <link rel="icon" href="./logo/fashion-logo.jpg" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+    <link href="./style/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./style/css/bulma.min.css">
+    <link rel="stylesheet" href="./style/css/index.css">
+    <link rel="stylesheet" href="./style/css/fontawesome.all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+    <script src="https://kit.fontawesome.com/f8ddf9854a.js" crossorigin="anonymous"></script>
+
+    <style>
+        .track-table { font-family: 'Noto Sans', sans-serif; font-size: 0.95em; }
+        .track-table th { background-color: #f5f5f5; text-align: center; }
+        .track-table td { text-align: center; }
+        .track-table td.model { text-align: left; }
+        .ours { background-color: #eaf6ea; font-weight: 600; }
+        .refrow { color: #777; font-style: italic; }
+        .group td { background-color: #fafafa; font-weight: 600; text-align: left; }
+        .backlink { font-family: 'Noto Sans', sans-serif; font-size: 0.95em; }
+    </style>
+</head>
+
+<body>
+<section class="section" style="padding-top: 2.5rem;">
+    <div class="container is-max-desktop">
+        <div class="columns is-centered has-text-centered">
+            <div class="column">
+                <p class="backlink" style="margin-bottom: 1.2rem;">
+                    <a href="./index.html">&larr; LookBench</a>
+                </p>
+                <h1 class="title is-2">ZooWork-Instinct-Reranker</h1>
+                <h2 class="subtitle is-5" style="color:#555;">
+                    Open generalist rerankers that rank and decide (0.8B / 2B / 4B)
+                </h2>
+                <div class="publication-links" style="margin-top: 1.2rem;">
+                    <span class="link-block">
+                        <a href="https://arxiv.org/abs/2612.00868"
+                           class="external-link button is-normal is-rounded is-dark">
+                            <span class="icon"><i class="ai ai-arxiv"></i></span>
+                            <span>Paper</span>
+                        </a>
+                    </span>
+                    <span class="link-block">
+                        <a href="https://huggingface.co/collections/srpone/zoowork-instinct-reranker-6afa7412c0f1dc548bbf02be"
+                           class="external-link button is-normal is-rounded is-dark">
+                            <span class="icon"><p style="font-size:18px">🤗</p></span>
+                            <span>Models</span>
+                        </a>
+                    </span>
+                    <span class="link-block">
+                        <a href="https://github.com/SerendipityOneInc/instinct-reranker"
+                           class="external-link button is-normal is-rounded is-dark">
+                            <span class="icon"><i class="fab fa-github"></i></span>
+                            <span>Code</span>
+                        </a>
+                    </span>
+                    <span class="link-block">
+                        <a href="https://pypi.org/project/instinct-reranker/"
+                           class="external-link button is-normal is-rounded is-dark">
+                            <span class="icon"><i class="fab fa-python"></i></span>
+                            <span>PyPI</span>
+                        </a>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="section" style="padding-top: 0;">
+    <div class="container is-max-desktop">
+        <div class="columns is-centered">
+            <div class="column is-four-fifths">
+                <h2 class="title is-3">Overview</h2>
+                <div class="content has-text-justified" style="font-family: 'Noto Sans', sans-serif;">
+                    <p>
+                        A retrieval agent needs two things from a reranker: an order over the candidates,
+                        and a decision on which of them to keep. <b>Instinct-Reranker</b> gives both from one
+                        score. Its probability <code>P(yes)</code> ranks candidates, and <code>P(yes) &ge; 0.5</code>
+                        selects documents with <b>one threshold for every task</b>, without per-task tuning.
+                        Scoring is one forward pass per query&ndash;document pair, with documents up to 2,048 tokens.
+                    </p>
+                    <p>
+                        The released checkpoints are fine-tuned Qwen3.5 models (0.8B, 2B, 4B) with merged full
+                        weights, under Apache 2.0. They are evaluated on nine reranking benchmark families,
+                        including the e-commerce preference pairs of
+                        <a href="./shoprank-bench.html">ShopRank-Bench</a>, and on decision tasks.
+                    </p>
+                </div>
+                <h2 class="title is-3" style="margin-top: 2.5rem;">Reranking results</h2>
+                <div class="content" style="font-family: 'Noto Sans', sans-serif;">
+                    <p style="margin-bottom: 0.8rem;">
+                        nDCG@10 &times;100, except STaRK (hit@1) and ShopRank (pairwise accuracy on structured
+                        preferences). Each family is an equal-weight mean of its sets; Avg is the mean of the nine
+                        columns. All models rerank the same candidate pools through their own interfaces.
+                    </p>
+                </div>
+                <div style="overflow-x: auto;">
+                <table class="table is-bordered is-striped is-narrow is-hoverable is-fullwidth track-table" style="font-size: 0.85em;">
+                    <thead>
+                    <tr><th>Model</th><th>Avg</th><th>BEIR</th><th>MTEB-R</th><th>BRIGHT</th><th>RTEB</th><th>MIRACL</th><th>Struct-IR</th><th>STaRK</th><th>CoREB</th><th>ShopRank</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr class="group"><td colspan="11">0.8B and smaller</td></tr>
+                    <tr class="ours"><td class="model">ZooWork-Instinct-Reranker-0.8B</td><td>63.14</td><td>63.72</td><td>64.95</td><td>24.62</td><td>73.07</td><td>72.56</td><td>57.75</td><td>62.07</td><td>70.05</td><td>79.51</td></tr>
+                    <tr><td class="model">Qwen3-Reranker-0.6B</td><td>57.49</td><td>62.95</td><td>66.01</td><td>19.13</td><td>70.44</td><td>74.14</td><td>39.83</td><td>43.30</td><td>67.03</td><td>74.61</td></tr>
+                    <tr><td class="model">jina-reranker-v3 (0.6B)</td><td>55.50</td><td>62.99</td><td>63.77</td><td>20.69</td><td>67.02</td><td>74.14</td><td>28.40</td><td>46.28</td><td>58.33</td><td>77.90</td></tr>
+                    <tr><td class="model">jina-reranker-v3.5 (0.6B)</td><td>53.65</td><td>63.62</td><td>63.73</td><td>15.74</td><td>67.97</td><td>69.57</td><td>31.41</td><td>46.01</td><td>48.09</td><td>76.67</td></tr>
+                    <tr><td class="model">mxbai-rerank-base-v2 (0.5B)</td><td>49.44</td><td>60.42</td><td>61.40</td><td>17.53</td><td>58.77</td><td>63.37</td><td>28.56</td><td>44.17</td><td>40.53</td><td>70.25</td></tr>
+                    <tr class="group"><td colspan="11">2B</td></tr>
+                    <tr class="ours"><td class="model">ZooWork-Instinct-Reranker-2B</td><td>64.84</td><td>64.93</td><td>65.75</td><td>25.27</td><td>76.13</td><td>73.99</td><td>59.66</td><td>63.58</td><td>70.83</td><td>83.43</td></tr>
+                    <tr><td class="model">mxbai-rerank-large-v2 (1.5B)</td><td>55.54</td><td>62.62</td><td>63.19</td><td>16.14</td><td>64.08</td><td>65.70</td><td>40.08</td><td>45.71</td><td>65.36</td><td>77.02</td></tr>
+                    <tr class="group"><td colspan="11">4B</td></tr>
+                    <tr class="ours"><td class="model">ZooWork-Instinct-Reranker-4B</td><td>66.98</td><td>66.81</td><td>68.65</td><td>27.57</td><td>79.23</td><td>74.82</td><td>62.96</td><td>65.18</td><td>71.18</td><td>86.44</td></tr>
+                    <tr><td class="model">Qwen3-Reranker-4B</td><td>63.49</td><td>66.68</td><td>69.85</td><td>23.32</td><td>79.43</td><td>75.43</td><td>57.86</td><td>48.32</td><td>71.03</td><td>79.49</td></tr>
+                    <tr class="group"><td colspan="11">8B</td></tr>
+                    <tr><td class="model">Qwen3-Reranker-8B</td><td>64.22</td><td>67.97</td><td>69.37</td><td>23.16</td><td>80.15</td><td>75.18</td><td>60.39</td><td>48.09</td><td>72.10</td><td>81.55</td></tr>
+                    <tr class="refrow"><td class="model">TypeSafe Jev-1.14 (closed API, size undisclosed)<sup>&dagger;</sup></td><td>&mdash;</td><td>59.10</td><td>60.71</td><td>29.78</td><td>80.48</td><td>74.98</td><td>55.74</td><td>53.33</td><td>77.64</td><td>86.61</td></tr>
+                    </tbody>
+                </table>
+                </div>
+                <div class="content" style="font-family: 'Noto Sans', sans-serif; font-size: 0.92em; color: #666;">
+                    <p>
+                        Each size has the highest average among rerankers of its size or smaller; the 2B model
+                        also averages above Qwen3-Reranker-4B and -8B. Gaps remain on MTEB-R and MIRACL.
+                        <sup>&dagger;</sup>Jev is estimated on 50 held-out queries per set (20 on some), so no
+                        average is shown; over seven families the 4B model leads it on the mean.
+                        The ShopRank column uses the paper's 20-candidate protocol and is not directly comparable
+                        with the <a href="./shoprank-bench.html">ShopRank-Bench leaderboard</a>.
+                    </p>
+                </div>
+                <h2 class="title is-3" style="margin-top: 2.5rem;">Decisions</h2>
+                <div class="content has-text-justified" style="font-family: 'Noto Sans', sans-serif;">
+                    <p>
+                        On Jev-Rerank-Bench, a public third-party benchmark,
+                        our models give the best dataset-mean ranking and the best calibration among open models of
+                        each size. The 4B model is level with TypeSafe Jev on the dataset mean and ahead of it on the
+                        question mean. Negation (NevIR) remains the main gap to dedicated decision judges.
+                    </p>
+                </div>
+                <div style="overflow-x: auto;">
+                <table class="table is-bordered is-striped is-narrow is-hoverable is-fullwidth track-table" style="font-size: 0.85em;">
+                    <thead>
+                    <tr><th rowspan="2">Model</th><th colspan="2">nDCG@10</th><th colspan="3">Decision</th></tr>
+                    <tr><th>datasets</th><th>questions</th><th>NevIR</th><th>AUROC</th><th>ECE &darr;</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr class="group"><td colspan="6">0.8B and smaller</td></tr>
+                    <tr class="ours"><td class="model">ZooWork-Instinct-Reranker-0.8B</td><td>66.3</td><td>72.5</td><td>49.9</td><td>0.73</td><td>0.10</td></tr>
+                    <tr><td class="model">Qwen3-Reranker-0.6B</td><td>62.7</td><td>69.5</td><td>37.1</td><td>0.72</td><td>0.26</td></tr>
+                    <tr><td class="model">jina-reranker-v3.5 (0.6B)</td><td>65.7</td><td>72.7</td><td>37.2</td><td>0.73</td><td>&mdash;</td></tr>
+                    <tr><td class="model">mxbai-rerank-base-v2 (0.5B)<sup>*</sup></td><td>64.2</td><td>71.6</td><td>38.0</td><td>0.71</td><td>&mdash;</td></tr>
+                    <tr class="group"><td colspan="6">2B</td></tr>
+                    <tr class="ours"><td class="model">ZooWork-Instinct-Reranker-2B</td><td>67.3</td><td>73.4</td><td>53.7</td><td>0.74</td><td>0.10</td></tr>
+                    <tr><td class="model">Open-Jev 2B<sup>*</sup></td><td>54.4</td><td>59.5</td><td>73.0</td><td>0.65</td><td>&mdash;</td></tr>
+                    <tr class="group"><td colspan="6">4B</td></tr>
+                    <tr class="ours"><td class="model">ZooWork-Instinct-Reranker-4B</td><td>68.6</td><td>74.8</td><td>68.3</td><td>0.76</td><td>0.11</td></tr>
+                    <tr><td class="model">Qwen3-Reranker-4B</td><td>65.9</td><td>72.5</td><td>50.4</td><td>0.75</td><td>0.18</td></tr>
+                    <tr><td class="model">Tev1 4B<sup>*</sup></td><td>63.7</td><td>67.6</td><td>71.0</td><td>0.71</td><td>&mdash;</td></tr>
+                    <tr><td class="model">Perplexity Decider-4B (our run)</td><td>68.5</td><td>73.7</td><td>81.1</td><td>0.76</td><td>0.14</td></tr>
+                    <tr class="group"><td colspan="6">8B&ndash;9B</td></tr>
+                    <tr><td class="model">Qwen3-Reranker-8B</td><td>67.3</td><td>73.6</td><td>&mdash;</td><td>0.77</td><td>0.14</td></tr>
+                    <tr><td class="model">Open-Jev 9B<sup>*</sup></td><td>60.0</td><td>64.2</td><td>77.0</td><td>0.68</td><td>0.10</td></tr>
+                    <tr class="group"><td colspan="6">Closed API</td></tr>
+                    <tr><td class="model">TypeSafe Jev, 30 per call<sup>*</sup></td><td>69.2</td><td>73.8</td><td>71.1</td><td>0.75</td><td>0.20</td></tr>
+                    <tr><td class="model">Cohere Rerank 4 Pro<sup>*</sup></td><td>69.1</td><td>75.6</td><td>67.0</td><td>0.78</td><td>&mdash;</td></tr>
+                    </tbody>
+                </table>
+                </div>
+                <div class="content" style="font-family: 'Noto Sans', sans-serif; font-size: 0.92em; color: #666;">
+                    <p>
+                        NevIR: pair accuracy (&times;100). AUROC: separating lists with no answer.
+                        ECE: calibration of <code>P(yes)</code>, lower is better. <sup>*</sup>Published benchmark runs.
+                    </p>
+                </div>
+                <div class="content has-text-justified" style="font-family: 'Noto Sans', sans-serif;">
+                    <p>
+                        <b>Set selection with one threshold.</b> Models built for one side of the trade-off lose on
+                        the other. Perplexity's Decider-4B and TypeSafe Jev select the best sets on six decision
+                        targets (set F1 69.6 and 69.4) but the worst on 18 broad BEIR and MTEB-R tasks (30.6 and 30.3);
+                        rerankers with fitted thresholds show the reverse. Weighting the two groups equally, our 4B
+                        model scores <b>51.6</b>, ahead of Decider-4B (50.1), Jev (49.9) and every open reranker
+                        (at most 44.8), and each of our sizes leads its size group.
+                    </p>
+                </div>
+                <h2 class="title is-3" style="margin-top: 2.5rem;">Quick start</h2>
+                <div class="content" style="font-family: 'Noto Sans', sans-serif;">
+                    <pre style="font-size: 0.85em;"><code>pip install instinct-reranker
+
+from instinct_reranker import InstinctReranker
+reranker = InstinctReranker("srpone/zoowork-instinct-reranker-4b")
+instruction = "Given a web search query, retrieve relevant passages that answer the query"
+reranker.rerank(query, docs, instruction, top_k=5)   # [(input_index, score)]
+reranker.decide(query, docs, instruction)            # kept indices, P(yes) &gt;= 0.5</code></pre>
+                    <p style="font-size: 0.92em; color: #666;">
+                        The <a href="https://github.com/SerendipityOneInc/instinct-reranker">code repository</a>
+                        has the evaluation scripts and the exact first-stage candidates used in the paper.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<footer class="footer" style="padding: 2rem 1.5rem;">
+    <div class="container has-text-centered backlink">
+        <p>ZooWork-Instinct-Reranker results, hosted on <a href="./index.html">LookBench</a>.</p>
+    </div>
+</footer>
+</body>
+</html>
