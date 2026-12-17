@@ -595,12 +595,14 @@
                                     // Get version from the version selector
                                     const version = document.getElementById('versionSelector_viewer').value;
                                     // Build the <img> nodes with DOM APIs so neither the selector value
-                                    // nor the JSON image names are ever parsed as HTML.
+                                    // nor the JSON image names are ever parsed as HTML, and percent-encode
+                                    // each path segment so they can only ever form a relative URL.
+                                    const encodePath = p => String(p).split('/').map(encodeURIComponent).join('/');
                                     imagesContent.replaceChildren(...[1, 2, 3, 4, 5, 6, 7]
                                         .filter(i => mainQuestion[`image_${i}`] !== "None" && mainQuestion[`image_${i}`])
                                         .map(i => {
                                             const img = document.createElement('img');
-                                            img.setAttribute('src', `configs/${version}/${mainQuestion[`image_${i}`]}`);
+                                            img.setAttribute('src', `configs/${encodeURIComponent(version)}/${encodePath(mainQuestion[`image_${i}`])}`);
                                             img.setAttribute('alt', `Image ${i}`);
                                             img.setAttribute('style', 'max-width: 45%; margin: 0px 0;');
                                             return img;
