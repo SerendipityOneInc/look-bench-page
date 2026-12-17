@@ -130,7 +130,14 @@ sortTable.stripTags = function(html) {
         return val.toString();
     }
     html = replace_unit(html);
-    return html.replace(/<\/?[a-z][a-z0-9]*\b[^>]*>/gi, '');
+    // Repeat until stable so nested fragments such as "<scr<b>ipt>" cannot
+    // reassemble into a tag after a single pass.
+    var previous;
+    do {
+        previous = html;
+        html = html.replace(/<\/?[a-z][a-z0-9]*\b[^>]*>/gi, '');
+    } while (html !== previous);
+    return html;
 };
 
 /**
